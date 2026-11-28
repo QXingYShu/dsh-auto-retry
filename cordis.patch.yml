@@ -1,0 +1,10 @@
+# dsh-auto-retry bundle patch.
+#
+# `dsh plugin --profile desktop add "link:E:/deepseek-harness/dsh-auto-retry"`
+# installs the dependency; this patch is merged by the Host at boot and adds the
+# loader entry. Do NOT also hand-write an `- insert:` for `auto-retry` in the
+# profile's cordis.patch.yml — that would register the entry twice and boot
+# fails with `duplicate loader entry id: auto-retry`.
+- insert:
+    - id: auto-retry
+      name: dsh-auto-retry
